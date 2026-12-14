@@ -2,7 +2,7 @@
 
 After each successful build on `main`, CI makes a live ISO of your image:
 boot it from a USB stick to try your image and install it. Installed
-computers update from `ghcr.io/<owner>/<image>:latest`.
+computers update from `ghcr.io/ash0x1b/vex:latest`.
 
 It's [Dakota's live ISO](https://github.com/projectbluefin/dakota/blob/main/docs/live-iso.md),
 so nothing extra gets compiled. x86_64 with UEFI only.
@@ -12,12 +12,12 @@ so nothing extra gets compiled. x86_64 with UEFI only.
 Either:
 
 - Open **Actions → Build the live ISO**, pick the newest green run and
-  download `<image>-live-iso` under **Artifacts** (kept 14 days; public
+  download `vex-live-iso` under **Artifacts** (kept 14 days; public
   repositories only, because it's about 5 GB), or
 - with [oras](https://oras.land):
 
   ```sh
-  oras pull ghcr.io/<owner>/<image>/live-iso:latest
+  oras pull ghcr.io/ash0x1b/vex/live-iso:latest
   ```
 
   If your repository is private, the `live-iso` package is too: run
@@ -29,7 +29,7 @@ This erases the stick. Write to the whole device, not a partition:
 
 ```sh
 lsblk                                   # find the stick, for example /dev/sdX
-sudo dd if=<image>-live.iso of=/dev/sdX bs=4M status=progress oflag=direct
+sudo dd if=vex-live.iso of=/dev/sdX bs=4M status=progress oflag=direct
 sync
 ```
 
@@ -63,8 +63,8 @@ setup. The image must be public.
 - **USB stick:** the Escape Hatch helper builds an ISO of your image:
 
   ```sh
-  tunaos-media-helper build --image ghcr.io/<owner>/<image>:latest \
-    --signed-by <owner>/<image> --out <image>.iso
+  tunaos-media-helper build --image ghcr.io/ash0x1b/vex:latest \
+    --signed-by ash0x1b/vex --out vex.iso
   ```
 
   See the helper's
@@ -82,7 +82,7 @@ You need podman, [just](https://github.com/casey/just), skopeo and about
 KVM.
 
 ```sh
-just iso          # ISO of ghcr.io/<owner>/<image>:latest, into .build-iso/
+just iso          # ISO of ghcr.io/ash0x1b/vex:latest, into .build-iso/
 just iso-test     # boot it in QEMU; prints PASS or FAIL
 just boot-iso     # try the installer in a QEMU window (empty 64 GB disk)
 just clean-iso    # start over
@@ -92,7 +92,7 @@ just clean-iso    # start over
 yourself. `just iso IMAGE ORIGIN` makes one of any image, for example:
 
 ```sh
-just iso docker://ghcr.io/<owner>/<image>:testing ghcr.io/<owner>/<image>:testing
+just iso docker://ghcr.io/ash0x1b/vex:testing ghcr.io/ash0x1b/vex:testing
 ```
 
 `IMAGE` is what goes on the ISO; `ORIGIN` is where installed computers get

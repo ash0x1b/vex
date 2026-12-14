@@ -29,8 +29,8 @@ depends:
 
 variables:
   # scripts/setup.sh sets these.
-  signed-repo: ghcr.io/my-org/my-image
-  key-name: my-image
+  signed-repo: ghcr.io/ash0x1b/vex
+  key-name: vex
   strip-binaries: ""
 
 public:

@@ -31,12 +31,12 @@ variables:
   # Your image. image-repo is the GHCR repository that `bootc upgrade`
   # follows: ghcr.io/<image-owner>/<image-repo>. scripts/setup.sh sets
   # these from your repository name.
-  image-owner: my-org
-  image-repo: my-image
-  image-title: My Image
+  image-owner: ash0x1b
+  image-repo: vex
+  image-title: Vex
   image-description: A custom bootc image built on Bluefin (Dakota)
-  image-vendor: my-org
-  image-url: https://github.com/my-org/my-image
+  image-vendor: ash0x1b
+  image-url: https://github.com/ash0x1b/vex
   ownership-variant: default
 
 config:

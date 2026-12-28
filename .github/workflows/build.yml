@@ -122,7 +122,7 @@ jobs:
       # writes. Dakota upgrades podman the same way. Run it before the disk
       # cleanup, which deletes the /lib32 target and breaks the apt upgrade.
       - name: Upgrade podman
-        uses: projectbluefin/actions/bootc-build/setup-runner@9a8faac56515bf8a528472724b3de07724c36959 # v1
+        uses: projectbluefin/actions/bootc-build/setup-runner@07da70455cbb5eb9381195889fe9a95b1f141973 # v1
         with:
           storage-backend: none
           update-podman: true
